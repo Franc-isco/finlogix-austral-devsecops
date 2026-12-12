@@ -1,0 +1,271 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portal de liquidaciones de FinLogix Austral SpA">
+
+    <title>LogixPortal | FinLogix Austral</title>
+
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+</head>
+
+<body>
+
+    <!-- ENCABEZADO CORPORATIVO -->
+
+    <header class="header">
+
+        <div class="brand">
+            <h1>FinLogix Austral</h1>
+            <p>Logística y soluciones financieras</p>
+        </div>
+
+        <div class="api-status" role="status">
+            <span id="status-dot" class="status-dot"></span>
+            <span id="api-status">Verificando servicio...</span>
+        </div>
+
+    </header>
+
+    <!-- CONTENIDO PRINCIPAL -->
+
+    <main class="container">
+
+        <!-- PRESENTACION E INICIO DE SESION -->
+
+        <div id="login-section" class="login-layout">
+
+            <!-- PRESENTACION CORPORATIVA -->
+
+            <section class="hero">
+
+                <p class="hero-label">Plataforma digital</p>
+
+                <h2>
+                    Conectamos tu logística con
+                    <span>tus finanzas.</span>
+                </h2>
+
+                <p class="hero-description">
+                    Gestiona tus liquidaciones, consulta tus operaciones
+                    y accede a tu información financiera desde un solo lugar.
+                </p>
+
+                <div class="hero-features">
+
+                    <div class="hero-feature">
+                        Acceso autenticado
+                    </div>
+
+                    <div class="hero-feature">
+                        Consulta de liquidaciones
+                    </div>
+
+                    <div class="hero-feature">
+                        Arquitectura de alta disponibilidad
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- FORMULARIO DE AUTENTICACION -->
+
+            <section class="login-card">
+
+                <h2>Bienvenido a LogixPortal</h2>
+
+                <p>
+                    Ingresa tus credenciales para acceder
+                    a tu espacio de trabajo.
+                </p>
+
+                <form id="login-form" method="post">
+
+                    <div class="form-group">
+
+                        <label for="username">Usuario</label>
+
+                        <input
+                            type="text"
+                            id="username"
+                            name="username"
+                            placeholder="Ingresa tu usuario"
+                            autocomplete="username"
+                            maxlength="100"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="password">Contraseña</label>
+
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Ingresa tu contraseña"
+                            autocomplete="current-password"
+                            maxlength="256"
+                            required
+                        >
+
+                    </div>
+
+                    <button type="submit" id="login-button">
+                        Iniciar sesión
+                    </button>
+
+                    <p
+                        id="login-message"
+                        class="message"
+                        role="alert"
+                    ></p>
+
+                </form>
+
+                <div class="security-notice">
+                    Acceso exclusivo para usuarios autorizados.
+                </div>
+
+            </section>
+
+        </div>
+
+        <!-- PANEL DE LIQUIDACIONES -->
+
+        <section id="dashboard-section" class="dashboard" hidden>
+
+            <!-- ENCABEZADO DEL PANEL -->
+
+            <div class="dashboard-header">
+
+                <div>
+
+                    <h2>Panel de liquidaciones</h2>
+
+                    <p id="welcome-message">
+                        Bienvenido a tu espacio de trabajo.
+                    </p>
+
+                </div>
+
+                <button
+                    type="button"
+                    id="logout-button"
+                    class="secondary-button"
+                >
+                    Cerrar sesión
+                </button>
+
+            </div>
+
+            <!-- INDICADORES FINANCIEROS -->
+
+            <div class="summary-grid">
+
+                <article class="summary-card">
+
+                    <h3>Total de liquidaciones</h3>
+
+                    <strong id="total-liquidaciones">
+                        0
+                    </strong>
+
+                </article>
+
+                <article class="summary-card">
+
+                    <h3>Monto total</h3>
+
+                    <strong id="monto-total">
+                        $0
+                    </strong>
+
+                </article>
+
+                <article class="summary-card">
+
+                    <h3>Pagos pendientes</h3>
+
+                    <strong id="pagos-pendientes">
+                        0
+                    </strong>
+
+                </article>
+
+            </div>
+
+            <!-- REGISTRO DE LIQUIDACIONES -->
+
+            <section class="table-card">
+
+                <div class="table-header">
+
+                    <h3>Registro de liquidaciones</h3>
+
+                    <button
+                        type="button"
+                        id="refresh-button"
+                        class="secondary-button"
+                    >
+                        Actualizar
+                    </button>
+
+                </div>
+
+                <div class="table-wrapper">
+
+                    <table aria-label="Registro de liquidaciones">
+
+                        <thead>
+
+                            <tr>
+                                <th scope="col">ID</th>
+                                <th scope="col">Transportista</th>
+                                <th scope="col">Fecha</th>
+                                <th scope="col">Monto</th>
+                                <th scope="col">Estado</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="liquidaciones-body"></tbody>
+
+                    </table>
+
+                </div>
+
+                <p
+                    id="dashboard-message"
+                    class="message"
+                    role="status"
+                ></p>
+
+            </section>
+
+        </section>
+
+    </main>
+
+    <!-- PIE DE PAGINA -->
+
+    <footer>
+
+        <p>
+            FinLogix Austral SpA | LogixPortal
+        </p>
+
+        <p>
+            Entorno académico de demostración | DevSecOps
+        </p>
+
+    </footer>
+
+</body>
+</html>
