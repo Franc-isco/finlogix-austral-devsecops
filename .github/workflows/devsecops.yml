@@ -207,6 +207,7 @@ jobs:
               DeployApplications=true \
               ImageTag="$IMAGE_TAG" \
               AllowedClientCidr="$ALLOWED_CLIENT_CIDR" \
+            --disable-rollback \
             --no-fail-on-empty-changeset
 
       # Obtener resultados del despliegue

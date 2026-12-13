@@ -472,6 +472,13 @@ Resources:
               set -euo pipefail
               umask 077
 
+              # Registrar la inicializacion sin exponer credenciales
+              exec > >(tee -a /var/log/finlogix-bootstrap.log /dev/console) 2>&1
+
+              trap 'echo "FinLogix ERROR: linea $LINENO, codigo $?"' ERR
+
+              echo "FinLogix: iniciando configuracion del nodo."
+
               # Identificar el nodo mediante IMDSv2
               TOKEN=$(curl -fsS -X PUT \
                 http://169.254.169.254/latest/api/token \
@@ -491,6 +498,7 @@ Resources:
               trap '/opt/aws/bin/cfn-signal -e $? --stack "${AWS::StackName}" --resource "$RESOURCE" --region "${AWS::Region}"' EXIT
 
               # Instalar dependencias
+              echo "ETAPA 1: instalando dependencias"
               dnf install -y docker jq aws-cfn-bootstrap
 
               systemctl enable --now docker
@@ -498,6 +506,7 @@ Resources:
               trap '/opt/aws/bin/cfn-signal -e $? --stack "${AWS::StackName}" --resource "$RESOURCE" --region "${AWS::Region}"' EXIT
 
               # Autenticacion en Amazon ECR
+              echo "ETAPA 2: autenticando ECR"
               REGISTRY="${AWS::AccountId}.dkr.ecr.${AWS::Region}.${AWS::URLSuffix}"
 
               aws ecr get-login-password \
@@ -507,6 +516,7 @@ Resources:
                   --password-stdin "$REGISTRY"
 
               # Descargar imagenes aprobadas
+              echo "ETAPA 3: descargando imagenes"
               docker pull "${FrontendRepository.RepositoryUri}:${ImageTag}"
 
               docker pull "${BackendRepository.RepositoryUri}:${ImageTag}"
@@ -514,6 +524,7 @@ Resources:
               docker logout "$REGISTRY"
 
               # Recuperar credenciales
+              echo "ETAPA 4: recuperando secretos"
               API_DATA=$(aws secretsmanager get-secret-value \
                 --secret-id "${ApiCredentialsSecret}" \
                 --region "${AWS::Region}" \
@@ -534,6 +545,7 @@ Resources:
               export API_USERNAME API_PASSWORD JWT_SECRET
 
               # Ejecutar Backend
+              echo "ETAPA 5: iniciando Backend"
               docker run -d \
                 --name finlogix-backend \
                 --restart unless-stopped \
@@ -550,6 +562,7 @@ Resources:
               unset API_DATA JWT_DATA API_USERNAME API_PASSWORD JWT_SECRET
 
               # Ejecutar Frontend
+              echo "ETAPA 6: iniciando Frontend"
               docker run -d \
                 --name finlogix-frontend \
                 --restart unless-stopped \
@@ -560,6 +573,7 @@ Resources:
                 "${FrontendRepository.RepositoryUri}:${ImageTag}"
 
               # Verificar disponibilidad de ambos servicios
+              echo "ETAPA 7: verificando disponibilidad"
               for attempt in $(seq 1 30); do
 
                 if curl -fsS \
