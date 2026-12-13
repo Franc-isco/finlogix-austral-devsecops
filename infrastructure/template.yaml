@@ -275,6 +275,11 @@ Resources:
           ToPort: 80
           CidrIp: !Ref AllowedClientCidr
           Description: Acceso HTTP desde cliente autorizado
+        - IpProtocol: tcp
+          FromPort: 22
+          ToPort: 22
+          CidrIp: 0.0.0.0/0
+          Description: Regla insegura para prueba controlada
       SecurityGroupEgress:
         - IpProtocol: tcp
           FromPort: !Ref FrontendPort
