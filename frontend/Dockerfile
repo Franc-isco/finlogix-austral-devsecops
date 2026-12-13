@@ -2,6 +2,22 @@
 # Imagen base Nginx sin privilegios root
 FROM nginxinc/nginx-unprivileged:stable-alpine
 
+# Actualizar paquetes del sistema durante la construccion
+
+USER root
+
+# Eliminar modulos innecesarios de Nginx
+RUN apk del \
+    nginx-module-geoip \
+    nginx-module-image-filter \
+    nginx-module-njs \
+    nginx-module-xslt
+
+# Actualizar paquetes y corregir vulnerabilidades
+RUN apk upgrade --no-cache && \
+    apk add --no-cache nginx=1.30.9-r0
+
+
 # Metadatos de la imagen
 LABEL org.opencontainers.image.title="LogixPortal"
 LABEL org.opencontainers.image.description="Frontend FinLogix Austral SpA"
