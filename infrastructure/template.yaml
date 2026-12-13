@@ -342,6 +342,7 @@ Resources:
 
   # REPOSITORIO ECR DEL BACKEND
 
+  
   BackendRepository:
     Type: AWS::ECR::Repository
     Properties:
@@ -350,13 +351,12 @@ Resources:
       ImageScanningConfiguration:
         ScanOnPush: true
       EncryptionConfiguration:
-        EncryptionType: AES256
+        EncryptionType: KMS
       Tags:
         - Key: Name
           Value: !Sub '${ProjectName}-backend'
         - Key: Environment
           Value: !Ref Environment
-
 
   # CLAVE KMS PARA SECRETOS DE LA APLICACION
 
