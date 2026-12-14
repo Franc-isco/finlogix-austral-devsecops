@@ -135,20 +135,32 @@ jobs:
         run: |
           aws sts get-caller-identity
 
-      # Desplegar infraestructura base
+      
+      # Desplegar infraestructura base solo si no existe
 
       - name: Deploy Infrastructure - Phase 1
         if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
         run: |
-          aws cloudformation deploy \
-            --template-file infrastructure/template.yaml \
+          if aws cloudformation describe-stacks \
             --stack-name finlogix-austral \
-            --region us-east-1 \
-            --parameter-overrides \
-              ProjectName=finlogix \
-              Environment=academic \
-              DeployApplications=false \
-            --no-fail-on-empty-changeset
+            --region us-east-1 > /dev/null 2>&1; then
+
+            echo "FinLogix stack already exists."
+            echo "Skipping initial infrastructure deployment."
+
+          else
+
+            aws cloudformation deploy \
+              --template-file infrastructure/template.yaml \
+              --stack-name finlogix-austral \
+              --region us-east-1 \
+              --parameter-overrides \
+                ProjectName=finlogix \
+                Environment=academic \
+                DeployApplications=false \
+              --no-fail-on-empty-changeset
+
+          fi
 
       # Autenticacion en Amazon ECR
 
@@ -207,7 +219,6 @@ jobs:
               DeployApplications=true \
               ImageTag="$IMAGE_TAG" \
               AllowedClientCidr="$ALLOWED_CLIENT_CIDR" \
-            --disable-rollback \
             --no-fail-on-empty-changeset
 
       # Obtener resultados del despliegue
